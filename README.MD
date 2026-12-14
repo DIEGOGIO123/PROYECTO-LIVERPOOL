@@ -19,21 +19,20 @@ Para garantizar un código organizado, reutilizable y mantenible, la automatizac
 
 | Tecnología | Versión | Propósito |
 | :--- | :--- | :--- |
-| **Node.js** | v18+ | Entorno de ejecución de JavaScript. |
-| **JavaScript** | CommonJS | Lenguaje utilizado para implementar la automatización. |
-| **Playwright** | Versión instalada en package.json | Framework para automatización y control del navegador. |
-| **Cucumber** | Versión instalada en package.json | Motor BDD para ejecutar escenarios Gherkin. |
+| **Node.js** | v18+ | Entorno de ejecución de JavaScript/TypeScript. |
+| **TypeScript** | ^5.6.3 | Lenguaje utilizado para implementar la automatización. |
+| **CommonJS** | type: commonjs | Sistema de módulos utilizado en la configuración del proyecto. |
+| **Playwright** | ^1.66.0 | Framework para automatización y control del navegador. |
+| **Cucumber** | ^13.3.0 | Motor BDD para ejecutar escenarios Gherkin. |
 | **Chromium** | Playwright | Navegador utilizado para ejecutar las pruebas. |
 | **npm** | Incluido con Node.js | Administración de dependencias y scripts. |
-
----
 
 ## 🏗️ 3. Arquitectura del Proyecto
 
 El proyecto utiliza una arquitectura organizada por responsabilidades, separando los escenarios de negocio, las interacciones con la interfaz y la implementación de los pasos automatizados.
 
 ```text
-Liverpool-QA-Omnicanal/
+proyecto-liverpool/
 │
 ├── features/                       # Capa de negocio (Gherkin)
 │   ├── busqueda-producto.feature
@@ -44,16 +43,16 @@ Liverpool-QA-Omnicanal/
 ├── src/
 │   │
 │   ├── pages/                      # Page Object Model
-│   │   ├── HomePage.js
-│   │   ├── SearchPage.js
-│   │   ├── ProductPage.js
-│   │   └── CartPage.js
+│   │   ├── HomePage.ts
+│   │   ├── SearchPage.ts
+│   │   ├── ProductPage.ts
+│   │   └── CartPage.ts
 │   │
 │   ├── step_definitions/           # Implementación BDD
-│   │   └── liverpool.steps.js
+│   │   └── liverpool.steps.ts
 │   │
 │   └── support/                    # Configuración y hooks
-│       └── hooks.js
+│       └── hooks.ts
 │
 ├── scripts/                        # Scripts auxiliares
 │
