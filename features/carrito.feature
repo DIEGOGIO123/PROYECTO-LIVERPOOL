@@ -3,6 +3,7 @@ Feature: Agregar al carrito
   Quiero agregar productos al carrito
   Para poder comprarlos posteriormente
 
+  @TC-03 @carrito
   Scenario: Agregar un producto desde la página de detalles
     Given que el usuario navega a la página principal de Liverpool
     And busca el término "vestido"

@@ -1,10 +1,14 @@
 {
   "name": "proyecto-liverpool",
   "version": "1.0.0",
-  "description": "",
+  "description": "Ejercicio técnico Liverpool",
   "main": "index.js",
   "scripts": {
-    "test": "cucumber-js --require-module ts-node/register --require src/steps/steps.ts features/**/*.feature"
+    "test": "cucumber-js --require-module ts-node/register --require src/steps/steps.ts features/**/*.feature",
+    "test:busqueda": "cucumber-js --require-module ts-node/register --require src/steps/steps.ts features/busqueda.feature",
+    "test:filtrado": "cucumber-js --require-module ts-node/register --require src/steps/steps.ts features/filtrado.feature",
+    "test:carrito": "cucumber-js --require-module ts-node/register --require src/steps/steps.ts features/carrito.feature",
+    "test:login": "cucumber-js --require-module ts-node/register --require src/steps/steps.ts features/login.feature"
   },
   "keywords": [],
   "author": "",

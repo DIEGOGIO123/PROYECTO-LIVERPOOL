@@ -3,6 +3,7 @@ Feature: Inicio de sesión
   Quiero iniciar sesión en Liverpool
   Para acceder a mi cuenta y realizar compras
 
+  @TC-04 @login
   Scenario: Intento de login con credenciales inválidas
     Given que el usuario navega a la página principal de Liverpool
     When hace clic en el enlace de "Iniciar sesión"
