@@ -68,13 +68,34 @@ proyecto-liverpool/
 
 **Nota:** La estructura representa la arquitectura objetivo del proyecto. Los archivos de páginas y escenarios se incorporan conforme se implementan y validan los casos de prueba.
 
----
+## 🧩 4. Buenas Prácticas de Desarrollo
 
-## 🚀 4. Pasos para la Ejecución (VS Code y GitHub)
+Para mantener una automatización organizada, escalable y fácil de mantener, se consideran las siguientes buenas prácticas:
+
+## 1. Naming (Nomenclatura)
+
+- **Variables y objetos:** Usamos `camelCase` (`homePage`, `searchResultsPage`, `productPage`, `addButton`).
+- **Clases:** Usamos `PascalCase` (`HomePage`, `SearchResultsPage`, `ProductPage`).
+- **Archivos `.feature`:** Nombres descriptivos en minúsculas (`busqueda.feature`, `filtrado.feature`).
+- **Steps:** Los pasos de Gherkin están en español y son descriptivos (`debería ver resultados de búsqueda que contengan...`).
+
+## 2. Reutilización
+
+- El método `homePage.navigate()` se usa en los 4 escenarios.
+- El método `homePage.search()` se usa en el escenario de búsqueda y en el de filtrado.
+- El POM permite que si cambia un selector, solo se modifique en un archivo, no en todos los steps.
+
+## 3. Manejo de selectores
+
+- Usamos **selectores robustos** como `getByRole`, `getByText` y `getByPlaceholder`, que son menos propensos a romperse que los IDs o clases dinámicas.
+- **Fallbacks:** En el filtro y el carrito usamos `try/catch` para intentar primero un selector específico y luego uno genérico, lo que aumenta la tolerancia a cambios en el DOM.
+- **Esperas explícitas:** Usamos `waitFor`, `waitForLoadState` y `waitForTimeout` para manejar la naturaleza dinámica de Liverpool.
+
+## 🚀 5. Pasos para la Ejecución (VS Code y GitHub)
 
 A continuación se describen los pasos necesarios para instalar y ejecutar la automatización desde un entorno local.
 
-### Prerrequisitos
+## Prerrequisitos
 
 - Node.js instalado (v18 o superior).
 - npm.
@@ -83,7 +104,7 @@ A continuación se describen los pasos necesarios para instalar y ejecutar la au
 - Conexión a internet estable.
 - Acceso al sitio web de Liverpool.
 
-### 4.1. Clonar el repositorio
+## 5.1. Clonar el repositorio
 
 Abre una terminal de PowerShell y ejecuta:
 
@@ -94,7 +115,7 @@ cd Liverpool-QA-Omnicanal
 
 También es posible descargar el repositorio mediante GitHub, utilizando la opción **Code → Download ZIP**.
 
-### 4.2. Abrir el proyecto en VS Code
+### 5.2. Abrir el proyecto en VS Code
 
 Ejecuta:
 
@@ -104,7 +125,7 @@ code .
 
 También puedes abrir Visual Studio Code y seleccionar la carpeta del proyecto desde **Archivo → Abrir carpeta**.
 
-### 4.3. Instalar las dependencias
+### 5.3. Instalar las dependencias
 
 Ejecuta:
 
@@ -114,7 +135,7 @@ npm install
 
 Este comando instala las dependencias definidas en `package.json`.
 
-### 4.4. Instalar Chromium
+### 5.4. Instalar Chromium
 
 Playwright necesita instalar el navegador que utilizará durante la automatización.
 
@@ -124,7 +145,7 @@ Ejecuta:
 npx playwright install chromium
 ```
 
-### 4.5. Ejecutar las pruebas
+### 5.5. Ejecutar las pruebas
 
 Para ejecutar los escenarios configurados en Cucumber:
 
@@ -132,7 +153,7 @@ Para ejecutar los escenarios configurados en Cucumber:
 npm test
 ```
 
-### 4.6. Para ejecutar pruebas individuales.
+### 5.6. Para ejecutar pruebas individuales.
 ```bash
 npm run test:busqueda
 npm run test:filtrado
@@ -144,7 +165,7 @@ npm run test:login
 La configuración actual utiliza `headless: false`, por lo que Chromium se abrirá y permitirá observar las interacciones automatizadas con Liverpool.
 
 
-## 📋 5. Casos de Prueba
+## 📋 6. Casos de Prueba
 
 Se contemplan cuatro escenarios representativos de funcionalidades importantes del comercio electrónico.
 
@@ -197,7 +218,7 @@ Se contemplan cuatro escenarios representativos de funcionalidades importantes d
 **Validación:** Comprobar que el producto y la cantidad coincidan con los datos de la operación anterior.
 
 
-## 📊 6. Resultado Esperado vs. Resultado Obtenido
+## 📊 7. Resultado Esperado vs. Resultado Obtenido
 
 ### 🎯 Definition of Done (DoD)
 
@@ -214,9 +235,7 @@ El proyecto deberá cumplir con los siguientes criterios:
 
 ### ✅ Evidencias de Ejecución
 
-Durante el desarrollo se utiliza la terminal de Cucumber para identificar los resultados de cada escenario.
-
-Ejemplo del resumen esperado al finalizar la implementación:
+[Evidencias de la implementación:](https://drive.google.com/drive/folders/1KEcAqijX5x1dVNJ3sPYnkUgUpDTHN0lA?usp=sharing)
 
 ```text
 4 scenarios (4 passed)
@@ -231,7 +250,7 @@ Pasos exitosos: 25/25 (100%)
 Las capturas de pantalla se almacenan en la carpeta `evidencias/` y permiten documentar tanto las ejecuciones exitosas como los errores detectados.
 
 
-## ⚠️ 7. Notas Técnicas de Estabilidad (Troubleshooting)
+## ⚠️ 8. Notas Técnicas de Estabilidad (Troubleshooting)
 
 Liverpool es una plataforma de comercio electrónico real que utiliza diferentes componentes dinámicos, scripts externos y mecanismos de seguridad.
 
@@ -262,8 +281,7 @@ Cuando un escenario falla, se genera una captura de pantalla para facilitar el d
 No se considera exitosa una operación únicamente porque Playwright haya realizado un clic. Se requiere comprobar el resultado esperado en la interfaz.
 
 
-
-## 👨‍💻 8. Autor
+## 👨‍💻 9. Autor
 
 **Diego Giovanni Colchado Lira**
 
@@ -271,4 +289,4 @@ Proyecto desarrollado como parte del proceso de selección para la vacante de **
 
 **Objetivo profesional:** Demostrar conocimientos en diseño de casos de prueba, automatización E2E, BDD, Gherkin, Playwright y buenas prácticas de desarrollo de software.
 
-**Liverpool QA Automation | Playwright + Cucumber + JavaScript + POM**
+**Liverpool QA Automation | Playwright + Cucumber + Typescript + POM**
